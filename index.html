@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Menivesary 5m ♥ I Love Parud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #06030d;
+      --pink: #ff3d8a;
+      --pink-soft: #ff99c2;
+      --pink-glow: rgba(255, 61, 138, 0.65);
+      --cyan: #00f2ff;
+      --cyan-glow: rgba(0, 242, 255, 0.55);
+      --purple: #9d4edd;
+      --yellow: #ffe600;
+      --text-main: #f9f6ff;
+      --text-muted: #c2b2e0;
+      --font-mono: 'Fira Code', monospace;
+      --font-thai: 'Noto Sans Thai', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 61, 138, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(0, 242, 255, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(157, 78, 221, 0.08) 0%, transparent 60%);
+      color: var(--text-main);
+      font-family: var(--font-thai);
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #bg-canvas, #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #bg-canvas { z-index: 0; }
+    #fx-canvas { z-index: 50; }
+
+    /* ================= FLOATING MUSIC CONTROL ================= */
+    .music-pill {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(14, 9, 26, 0.88);
+      border: 1px solid rgba(255, 61, 138, 0.55);
+      color: #fff;
+      font-family: var(--font-thai);
+      font-size: 12.5px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 61, 138, 0.25);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .music-pill:hover {
+      transform: scale(1.04);
+      border-color: var(--pink);
+    }
+
+    .music-disc {
+      display: inline-block;
+      font-size: 14px;
+    }
+
+    .music-pill.playing .music-disc {
+      animation: spinDisc 3s linear infinite;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* YouTube player wrapper: kept valid size so iOS/mobile browsers allow audio playback */
+    #yt-player-wrap {
+      position: fixed;
+      bottom: 8px;
+      right: 8px;
+      width: 200px;
+      height: 112px;
+      opacity: 0.001;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .screen {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 700px;
+      padding: 16px;
+      padding-top: 56px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: screenIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.96); filter: blur(6px); }
+      to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    .glass-card {
+      width: 100%;
+      background: rgba(14, 9, 26, 0.82);
+      border: 1px solid rgba(255, 61, 138, 0.35);
+      border-radius: 22px;
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.75),
+        0 0 40px rgba(255, 61, 138, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    /* ================= SCREEN 1: CMD HEART ================= */
+    .cmd-bar {
+      background: rgba(28, 18, 48, 0.92);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cmd-dots { display: flex; gap: 7px; }
+    .cmd-dots span { width: 11px; height: 11px; border-radius: 50%; }
+    .dot-r { background: #ff5f56; box-shadow: 0 0 8px #ff5f56; }
+    .dot-y { background: #ffbd2e; box-shadow: 0 0 8px #ffbd2e; }
+    .dot-g { background: #27c93f; box-shadow: 0 0 8px #27c93f; }
+
+    .cmd-body { padding: 20px 12px 28px; text-align: center; position: relative; }
+
+    .cmd-line {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 2.6vw, 12.5px);
+      color: var(--cyan);
+      text-align: left;
+      padding: 0 10px;
+      margin-bottom: 8px;
+      text-shadow: 0 0 8px var(--cyan-glow);
+    }
+
+    .heart-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 12px 0 22px;
+      min-height: 220px;
+    }
+
+    #ascii-heart {
+      font-family: var(--font-mono);
+      font-size: clamp(6.6px, 1.95vw, 11.2px);
+      line-height: 1.16;
+      color: var(--pink);
+      text-shadow: 0 0 8px var(--pink-glow), 0 0 18px rgba(255, 61, 138, 0.35);
+      white-space: pre;
+      text-align: left;
+      letter-spacing: 0.25px;
+      animation: heartbeat 2s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      14%      { transform: scale(1.045); filter: brightness(1.3); }
+      28%      { transform: scale(1); filter: brightness(1); }
+      42%      { transform: scale(1.03); filter: brightness(1.22); }
+      70%      { transform: scale(1); }
+    }
+
+    .heart-center-badge {
+      position: absolute;
+      background: rgba(8, 4, 16, 0.88);
+      border: 1.5px solid var(--pink);
+      box-shadow: 0 0 25px var(--pink-glow), inset 0 0 15px rgba(255, 61, 138, 0.25);
+      padding: 10px 18px;
+      border-radius: 14px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      animation: floatBadge 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBadge {
+      from { transform: translateY(-2px) scale(0.98); }
+      to   { transform: translateY(2px) scale(1.03); }
+    }
+
+    .heart-center-badge h1 {
+      font-family: var(--font-mono);
+      font-size: clamp(13px, 3.6vw, 19px);
+      color: #ffffff;
+      text-shadow: 0 0 12px var(--pink);
+      letter-spacing: 0.8px;
+    }
+
+    .heart-center-badge p {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 2.5vw, 13px);
+      color: var(--yellow);
+      margin-top: 3px;
+      text-shadow: 0 0 8px rgba(255, 230, 0, 0.5);
+    }
+
+    .btn-glow {
+      position: relative;
+      background: linear-gradient(135deg, #ff3d8a 0%, #9d4edd 100%);
+      color: #fff;
+      border: none;
+      padding: 14px 34px;
+      border-radius: 999px;
+      font-family: var(--font-thai);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(255, 61, 138, 0.45);
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .btn-glow::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      45% { left: 160%; }
+      100% { left: 160%; }
+    }
+
+    .btn-glow:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 36px rgba(255, 61, 138, 0.65); }
+    .btn-glow:active { transform: scale(0.95); }
+    .btn-glow:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    /* ================= SCREEN 2: PAC-MAN GAME ================= */
+    .game-wrap { padding: 18px 14px 20px; text-align: center; }
+
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+    }
+
+    .hud-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hud-timer { color: var(--yellow); border-color: rgba(255, 230, 0, 0.35); }
+    .hud-score { color: var(--pink-soft); border-color: rgba(255, 61, 138, 0.4); }
+    .game-hint { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+
+    .canvas-box { position: relative; display: inline-block; width: 100%; max-width: 400px; touch-action: none; }
+    .canvas-box.shake { animation: shake 0.28s ease; }
+
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-5px, 3px); }
+      40% { transform: translate(5px, -3px); }
+      60% { transform: translate(-4px, -2px); }
+      80% { transform: translate(4px, 2px); }
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #0b0616;
+      border: 2px solid rgba(0, 242, 255, 0.55);
+      border-radius: 16px;
+      box-shadow: 0 0 28px rgba(0, 242, 255, 0.2);
+    }
+
+    .dpad {
+      margin: 16px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 58px);
+      grid-template-rows: repeat(2, 58px);
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .dpad button {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 61, 138, 0.45);
+      border-radius: 16px;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: transform 0.1s, background 0.15s;
+      user-select: none;
+    }
+
+    .dpad button:active { background: var(--pink); transform: scale(0.9); box-shadow: 0 0 18px var(--pink-glow); }
+    .dpad .up { grid-column: 2; grid-row: 1; }
+    .dpad .left { grid-column: 1; grid-row: 2; }
+    .dpad .down { grid-column: 2; grid-row: 2; }
+    .dpad .right { grid-column: 3; grid-row: 2; }
+
+    /* ================= SCREEN 3: LETTER & REPLY ================= */
+    .letter-wrap { padding: 26px 22px; text-align: left; }
+
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 61, 138, 0.18);
+      border: 1px solid var(--pink);
+      color: #ffc2dc;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .letter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .letter-title {
+      font-size: clamp(22px, 5vw, 28px);
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff6da7, #ffe600);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .skip-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--font-thai);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .skip-btn:hover { color: #fff; border-color: var(--pink); }
+
+    .letter-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 18px 16px;
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: #f6f2ff;
+      white-space: pre-line;
+      min-height: 200px;
+      margin-bottom: 22px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--pink);
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink 0.75s infinite;
+    }
+
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .reply-section { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 20px; }
+    .reply-section label { display: block; font-size: 14.5px; font-weight: 600; color: var(--cyan); margin-bottom: 8px; }
+
+    .reply-section textarea {
+      width: 100%;
+      background: rgba(6, 3, 14, 0.65);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 13px 15px;
+      color: #fff;
+      font-family: var(--font-thai);
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 105px;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .reply-section textarea:focus { border-color: var(--pink); box-shadow: 0 0 16px rgba(255, 61, 138, 0.3); }
+    .status-msg { margin-top: 10px; font-size: 13.5px; text-align: center; min-height: 20px; }
+    .status-ok { color: #5dffb0; }
+    .status-err { color: #ff7b7b; }
+
+    @media (max-width: 480px) {
+      .letter-wrap { padding: 20px 15px; }
+      .btn-glow { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Floating Music Button & YouTube Player -->
+  <button id="music-toggle" class="music-pill" onclick="toggleMusic()">
+    <span class="music-disc">🎵</span>
+    <span id="music-label">เชื้อไฟ - HUGO (แตะเพื่อเปิด)</span>
+  </button>
+  <div id="yt-player-wrap"><div id="yt-player"></div></div>
+
+  <!-- ================= SCREEN 1: CMD HEART ================= -->
+  <section id="screen-cmd" class="screen active">
+    <div class="glass-card">
+      <div class="cmd-bar">
+        <div class="cmd-dots">
+          <span class="dot-r"></span>
+          <span class="dot-y"></span>
+          <span class="dot-g"></span>
+        </div>
+        <span>parud@love-os: ~/menivesary-5m</span>
+      </div>
+      <div class="cmd-body">
+        <div class="cmd-line">> exec love_letter.exe --for="parud" --months=5</div>
+        <div class="heart-stage">
+          <pre id="ascii-heart"></pre>
+          <div class="heart-center-badge">
+            <h1>happymenivesary 5m</h1>
+            <p>♥ I LOVE PARUD ♥</p>
+          </div>
+        </div>
+        <button class="btn-glow" onclick="startGame()">
+          <span>แตะเพื่อเล่นเกม</span> <span>🎮</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2: PAC-MAN GAME ================= -->
+  <section id="screen-game" class="screen">
+    <div class="glass-card game-wrap">
+      <div class="game-hud">
+        <div class="hud-pill hud-timer">⏱ <span id="time-left">30</span>s</div>
+        <div class="hud-pill hud-score">💥 ตีโดน: <span id="hit-count">0</span>/3</div>
+      </div>
+      <p class="game-hint">ปัดนิ้วบนจอ หรือกดปุ่มด้านล่าง ให้เทอวิ่งไล่ตีเค้าให้ครบ 3 ที!</p>
+      <div class="canvas-box" id="canvas-box">
+        <canvas id="game-canvas" width="400" height="400"></canvas>
+      </div>
+      <div class="dpad">
+        <button class="up"    onpointerdown="queueDir(0, -1)" aria-label="ขึ้น">▲</button>
+        <button class="left"  onpointerdown="queueDir(-1, 0)" aria-label="ซ้าย">◀</button>
+        <button class="down"  onpointerdown="queueDir(0, 1)"  aria-label="ลง">▼</button>
+        <button class="right" onpointerdown="queueDir(1, 0)"  aria-label="ขวา">▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 3: LETTER & REALTIME REPLY ================= -->
+  <section id="screen-letter" class="screen">
+    <div class="glass-card letter-wrap">
+      <div id="result-badge" class="result-badge">🎉 ครบ 5 เดือนแล้วนะเทอ</div>
+      <div class="letter-header">
+        <h2 class="letter-title">ถึง เทอที่น่ารักที่สุด ♥</h2>
+        <button class="skip-btn" id="skip-btn" onclick="skipTyping()">อ่านทั้งหมดทันที</button>
+      </div>
+      <div class="letter-box">
+        <span id="letter-text"></span><span class="cursor" id="type-cursor"></span>
+      </div>
+
+      <div class="reply-section">
+        <label for="reply-input">💌 อ่านจบแล้ว พิมพ์อะไรถึงเราหน่อยนะ (ส่งตรงถึงเราแบบ Realtime เลย):</label>
+        <textarea id="reply-input" placeholder="พิมพ์ข้อความถึงเค้าตรงนี้เลย..."></textarea>
+        <button id="send-btn" class="btn-glow" onclick="sendReply()" style="width:100%;">
+          ส่งข้อความถึงเรา 🚀
+        </button>
+        <div id="status-msg" class="status-msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* ==============================================================
+       1. CONFIG
+       ============================================================== */
+    const IMG_HER_URL = "https://i.postimg.cc/FsCb8xbV/IMG-0895.jpg";
+    const IMG_ME_URL  = "https://i.postimg.cc/Kvp7w57B/IMG-1559.jpg";
+    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1585332076259835954/U1Bqhq0RPEBPsZX-B4dZxmGBPyqWAJVbp0k5yeUwjaITeOZJHvMrAh6P1KmH-wSOZQJ9";
+    const YT_VIDEO_ID = "wJex6piMxKA"; // เชื้อไฟ - HUGO
+
+    /* ==============================================================
+       2. YOUTUBE BACKGROUND MUSIC
+       ============================================================== */
+    let ytPlayer = null;
+    let isMusicPlaying = false;
+    let wantToPlay = false;
+
+    (function loadYT() {
+      const tag = document.createElement('script');
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+    })();
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('yt-player', {
+        height: '112',
+        width: '200',
+        videoId: YT_VIDEO_ID,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          loop: 1,
+          playlist: YT_VIDEO_ID,
+          playsinline: 1,
+          modestbranding: 1,
+          rel: 0
+        },
+        events: {
+          onReady: () => {
+            if (wantToPlay) playMusic();
+          },
+          onStateChange: (e) => {
+            const btn = document.getElementById('music-toggle');
+            const label = document.getElementById('music-label');
+            if (e.data === YT.PlayerState.PLAYING) {
+              isMusicPlaying = true;
+              btn.classList.add('playing');
+              label.textContent = 'เชื้อไฟ - HUGO (กำลังเล่น)';
+            } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
+              isMusicPlaying = false;
+              btn.classList.remove('playing');
+              label.textContent = 'เชื้อไฟ - HUGO (ปิดเสียงอยู่)';
+            }
+          }
+        }
+      });
+    }
+
+    function playMusic() {
+      wantToPlay = true;
+      if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+        try {
+          ytPlayer.unMute();
+          ytPlayer.setVolume(80);
+          ytPlayer.playVideo();
+        } catch (err) {}
+      }
+    }
+
+    function toggleMusic() {
+      if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') {
+        wantToPlay = true;
+        return;
+      }
+      if (isMusicPlaying) {
+        wantToPlay = false;
+        ytPlayer.pauseVideo();
+      } else {
+        playMusic();
+      }
+    }
+
+    /* ==============================================================
+       3. BACKGROUND PARTICLES
+       ============================================================== */
+    const bgCanvas = document.getElementById('bg-canvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    const fxCanvas = document.getElementById('fx-canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+
+    let bgParticles = [];
+    let fxParticles = [];
+
+    function resizeCanvases() {
+      bgCanvas.width = fxCanvas.width = window.innerWidth;
+      bgCanvas.height = fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+
+    for (let i = 0; i < 48; i++) {
+      bgParticles.push({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        size: Math.random() * 2.5 + 1,
+        speed: Math.random() * 0.45 + 0.15,
+        alpha: Math.random() * 0.55 + 0.2,
+        isHeart: Math.random() > 0.72,
+        color: Math.random() > 0.45 ? '#ff3d8a' : '#00f2ff'
+      });
+    }
+
+    function drawMiniHeart(ctx, x, y, size, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.translate(x, y);
+      ctx.beginPath();
+      ctx.moveTo(0, size * 0.3);
+      ctx.bezierCurveTo(-size, -size * 0.5, -size * 1.4, size * 0.6, 0, size * 1.4);
+      ctx.bezierCurveTo(size * 1.4, size * 0.6, size, -size * 0.5, 0, size * 0.3);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function spawnBurst(x, y, count = 26) {
+      const colors = ['#ff3d8a', '#ff99c2', '#ffe600', '#00f2ff', '#c77dff'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2.5;
+        fxParticles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.2,
+          life: 1,
+          decay: Math.random() * 0.018 + 0.012,
+          size: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          isHeart: Math.random() > 0.35
+        });
+      }
+    }
+
+    function animateAll() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      for (const p of bgParticles) {
+        p.y -= p.speed;
+        if (p.y < -20) {
+          p.y = bgCanvas.height + 20;
+          p.x = Math.random() * bgCanvas.width;
+        }
+        if (p.isHeart) {
+          drawMiniHeart(bgCtx, p.x, p.y, p.size * 2.1, p.color, p.alpha * 0.75);
+        } else {
+          bgCtx.globalAlpha = p.alpha;
+          bgCtx.fillStyle = p.color;
+          bgCtx.beginPath();
+          bgCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          bgCtx.fill();
+        }
+      }
+      bgCtx.globalAlpha = 1;
+
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = fxParticles.length - 1; i >= 0; i--) {
+        const f = fxParticles[i];
+        f.x += f.vx;
+        f.y += f.vy;
+        f.vy += 0.12;
+        f.life -= f.decay;
+        if (f.life <= 0) {
+          fxParticles.splice(i, 1);
+          continue;
+        }
+        if (f.isHeart) {
+          drawMiniHeart(fxCtx, f.x, f.y, f.size, f.color, f.life);
+        } else {
+          fxCtx.globalAlpha = f.life;
+          fxCtx.fillStyle = f.color;
+          fxCtx.beginPath();
+          fxCtx.arc(f.x, f.y, f.size * 0.5, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+      }
+      fxCtx.globalAlpha = 1;
+      requestAnimationFrame(animateAll);
+    }
+    animateAll();
+
+    /* ==============================================================
+       4. ASCII HEART ("ilove parud ")
+       ============================================================== */
+    function generateAsciiHeart() {
+      const phrase = "ilove parud ";
+      let output = "";
+      let idx = 0;
+      for (let y = 1.3; y >= -1.15; y -= 0.105) {
+        let line = "";
+        for (let x = -1.3; x <= 1.3; x += 0.048) {
+          const val = Math.pow(x * x + y * y - 1, 3) - x * x * y * y * y;
+          if (val <= 0.0) {
+            line += phrase[idx % phrase.length];
+            idx++;
+          } else {
+            line += " ";
+          }
+        }
+        output += line + "\n";
+      }
+      document.getElementById('ascii-heart').textContent = output;
+    }
+    generateAsciiHeart();
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    /* ==============================================================
+       5. PAC-MAN GAME
+       ============================================================== */
+    const canvas = document.getElementById('game-canvas');
+    const ctx = canvas.getContext('2d');
+    const canvasBox = document.getElementById('canvas-box');
+    const GRID = 10;
+    const TILE = canvas.width / GRID;
+
+    const mapTemplate = [
+      [1,1,1,1,1,1,1,1,1,1],
+      [1,0,0,0,0,0,0,0,0,1],
+      [1,0,1,1,0,0,1,1,0,1],
+      [1,0,0,0,0,0,0,0,0,1],
+      [1,0,1,0,1,1,0,1,0,1],
+      [1,0,0,0,0,0,0,0,0,1],
+      [1,0,1,1,0,0,1,1,0,1],
+      [1,0,0,0,0,0,0,0,0,1],
+      [1,0,0,0,0,0,0,0,0,1],
+      [1,1,1,1,1,1,1,1,1,1]
+    ];
+
+    let dots = [];
+    const imgHer = new Image();
+    const imgMe  = new Image();
+    imgHer.src = IMG_HER_URL;
+    imgMe.src  = IMG_ME_URL;
+
+    let player = { x: 1, y: 1, dx: 0, dy: 0, nextDx: 0, nextDy: 0 };
+    let boy    = { x: 8, y: 8 };
+    let hits = 0;
+    let timeLeft = 30;
+    let gameInterval = null;
+    let timerInterval = null;
+    let gameEnded = false;
+    let bonkTimer = 0;
+    let bonkPos = { x: 0, y: 0 };
+
+    function queueDir(dx, dy) {
+      player.nextDx = dx;
+      player.nextDy = dy;
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp'    || e.key === 'w' || e.key === 'W') { e.preventDefault(); queueDir(0, -1); }
+      if (e.key === 'ArrowDown'  || e.key === 's' || e.key === 'S') { e.preventDefault(); queueDir(0, 1); }
+      if (e.key === 'ArrowLeft'  || e.key === 'a' || e.key === 'A') { e.preventDefault(); queueDir(-1, 0); }
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); queueDir(1, 0); }
+    });
+
+    let touchStartX = 0, touchStartY = 0;
+    canvas.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) < 18 && Math.abs(dy) < 18) return;
+      if (Math.abs(dx) > Math.abs(dy)) queueDir(dx > 0 ? 1 : -1, 0);
+      else queueDir(0, dy > 0 ? 1 : -1);
+    }, { passive: true });
+
+    function startGame() {
+      playMusic(); // เล่นเพลงทันทีที่กดแตะเข้าเกม
+      showScreen('screen-game');
+      dots = mapTemplate.map(row => row.map(v => v === 0 ? 1 : 0));
+      player = { x: 1, y: 1, dx: 0, dy: 0, nextDx: 0, nextDy: 0 };
+      boy    = { x: 8, y: 8 };
+      hits = 0;
+      timeLeft = 30;
+      gameEnded = false;
+      bonkTimer = 0;
+
+      document.getElementById('hit-count').textContent = hits;
+      document.getElementById('time-left').textContent = timeLeft;
+
+      clearInterval(gameInterval);
+      clearInterval(timerInterval);
+
+      gameInterval = setInterval(updateGame, 210);
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById('time-left').textContent = timeLeft;
+        if (timeLeft <= 0) endGame(false);
+      }, 1000);
+
+      drawGame();
+    }
+
+    function canMove(x, y) { return mapTemplate[y] && mapTemplate[y][x] === 0; }
+
+    function updateGame() {
+      if (gameEnded) return;
+
+      if ((player.nextDx !== 0 || player.nextDy !== 0) && canMove(player.x + player.nextDx, player.y + player.nextDy)) {
+        player.dx = player.nextDx;
+        player.dy = player.nextDy;
+      }
+
+      if (canMove(player.x + player.dx, player.y + player.dy)) {
+        player.x += player.dx;
+        player.y += player.dy;
+      }
+
+      if (dots[player.y] && dots[player.y][player.x] === 1) dots[player.y][player.x] = 0;
+
+      if (player.x === boy.x && player.y === boy.y) {
+        handleHit();
+        if (gameEnded) return;
+      }
+
+      const dirs = [[1,0],[-1,0],[0,1],[0,-1]].filter(([dx, dy]) => canMove(boy.x + dx, boy.y + dy));
+      if (dirs.length > 0) {
+        dirs.sort((a, b) => {
+          const da = Math.hypot(boy.x + a[0] - player.x, boy.y + a[1] - player.y);
+          const db = Math.hypot(boy.x + b[0] - player.x, boy.y + b[1] - player.y);
+          return (db - da) + (Math.random() * 1.5 - 0.75);
+        });
+        boy.x += dirs[0][0];
+        boy.y += dirs[0][1];
+      }
+
+      if (player.x === boy.x && player.y === boy.y) handleHit();
+      if (bonkTimer > 0) bonkTimer--;
+      drawGame();
+    }
+
+    function handleHit() {
+      hits++;
+      bonkTimer = 4;
+      bonkPos = { x: boy.x, y: boy.y };
+      document.getElementById('hit-count').textContent = hits;
+
+      canvasBox.classList.remove('shake');
+      void canvasBox.offsetWidth;
+      canvasBox.classList.add('shake');
+
+      const rect = canvas.getBoundingClientRect();
+      spawnBurst(rect.left + (boy.x + 0.5) * (rect.width / GRID), rect.top + (boy.y + 0.5) * (rect.height / GRID), 18);
+
+      const corners = [{x:1,y:1},{x:8,y:1},{x:1,y:8},{x:8,y:8}];
+      corners.sort((a, b) => Math.hypot(b.x - player.x, b.y - player.y) - Math.hypot(a.x - player.x, a.y - player.y));
+      boy = { x: corners[0].x, y: corners[0].y };
+
+      if (hits >= 3) {
+        drawGame();
+        endGame(true);
+      }
+    }
+
+    function drawAvatarCircle(img, gx, gy, borderColor, fallback) {
+      const cx = gx * TILE + TILE / 2;
+      const cy = gy * TILE + TILE / 2;
+      const r  = TILE * 0.43;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+
+      if (img.complete && img.naturalWidth > 0) {
+        const iw = img.naturalWidth;
+        const ih = img.naturalHeight;
+        const side = Math.min(iw, ih);
+        const sx = (iw - side) / 2;
+        const sy = (ih - side) / 2;
+        ctx.drawImage(img, sx, sy, side, side, cx - r, cy - r, r * 2, r * 2);
+      } else {
+        ctx.fillStyle = borderColor === '#ff3d8a' ? '#3d1532' : '#102a40';
+        ctx.fill();
+        ctx.font = `${TILE * 0.5}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(fallback, cx, cy + 2);
+      }
+      ctx.restore();
+
+      ctx.save();
+      ctx.shadowColor = borderColor;
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawGame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let y = 0; y < GRID; y++) {
+        for (let x = 0; x < GRID; x++) {
+          if (mapTemplate[y][x] === 1) {
+            ctx.fillStyle = '#1b1136';
+            ctx.fillRect(x * TILE + 2, y * TILE + 2, TILE - 4, TILE - 4);
+            ctx.strokeStyle = 'rgba(0, 242, 255, 0.32)';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(x * TILE + 2, y * TILE + 2, TILE - 4, TILE - 4);
+          } else if (dots[y] && dots[y][x] === 1) {
+            ctx.fillStyle = 'rgba(255, 61, 138, 0.55)';
+            ctx.beginPath();
+            ctx.arc(x * TILE + TILE / 2, y * TILE + TILE / 2, 3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      drawAvatarCircle(imgMe, boy.x, boy.y, '#00f2ff', '👦');
+      drawAvatarCircle(imgHer, player.x, player.y, '#ff3d8a', '👧');
+
+      if (bonkTimer > 0) {
+        ctx.font = 'bold 20px "Noto Sans Thai", sans-serif';
+        ctx.fillStyle = '#ffe600';
+        ctx.textAlign = 'center';
+        ctx.shadowColor = '#ff3d8a';
+        ctx.shadowBlur = 10;
+        ctx.fillText('โป๊ก! 💥', bonkPos.x * TILE + TILE / 2, Math.max(22, bonkPos.y * TILE));
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    function endGame(isWin) {
+      gameEnded = true;
+      clearInterval(gameInterval);
+      clearInterval(timerInterval);
+
+      const badge = document.getElementById('result-badge');
+      badge.textContent = isWin
+        ? '🎉 ชนะแล้ว! ตีครบ 3 ทีเลย เค้ายอมแล้วงับ'
+        : '🥰 หมดเวลาแล้ว แต่ไม่เป็นไร รักเทอเหมือนเดิมนะ';
+
+      setTimeout(() => {
+        showScreen('screen-letter');
+        spawnBurst(window.innerWidth / 2, window.innerHeight * 0.35, 45);
+        setTimeout(() => spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.45, 25), 250);
+        setTimeout(() => spawnBurst(window.innerWidth * 0.75, window.innerHeight * 0.45, 25), 400);
+        startTyping();
+      }, 420);
+    }
+
+    /* ==============================================================
+       6. LONG ROMANTIC MESSAGE
+       ============================================================== */
+    const loveMessage = `สุขสันต์วันครบรอบ 5 เดือนนะเทอ ขอบคุณมากๆ ที่ยังอยู่ข้างๆ กันมาจนถึงวันนี้ เค้าอยากขอให้เทออยู่กับเค้านานๆ อยู่เป็นรอยยิ้ม เป็นความสบายใจ เป็นคนที่คอยตี คอยบ่น คอยกอดกันไปเรื่อยๆ เลยนะ
+
+เค้าอยากขอโทษในทุกๆ เรื่องที่เคยทำตัวไม่ดี ทำตัวงี่เง่า หรือทำให้เทอรู้สึกไม่โอเค รู้สึกเหนื่อยใจในบางครั้ง เค้าสัญญาว่าจะพยายามปรับปรุงตัวและดูแลความรู้สึกเทอให้ดีกว่านี้อีกเยอะๆ เลย
+
+แล้วก็เรื่องเมื่อคืน... เค้าอยากบอกเทอว่าที่เค้าเข้า Roblox ไปเมื่อคืน ไม่ใช่เพราะไม่สนใจเทอนะ แต่เค้าตั้งใจจะแอบทำเว็บนี้ให้เทอ แล้วกลัวเทอสงสัย เลยเปิด Roblox บังหน้าไว้ไม่ให้เทอจับได้
+
+จริงๆ ที่เค้าปวดหัวก็เพราะตั้งใจทำอันนี้ให้เทอมา 2 วัน 2 คืนแล้ว แล้ววันนี้เค้าแอบนอยมากๆ ที่เทอพิมพ์ไม่ดีใส่ ร้องไห้จนปวดหัวเลย เพราะเค้าตั้งใจทำอันนี้ให้เทอมากๆ แต่พอมาคิดอีกทีก็ลืมไปว่าเทอไม่รู้ว่าเค้ากำลังตั้งใจทำอันนี้ให้เทออยู่ พอหายนอยก็รีบกลับมาทำต่อจนเสร็จเลย
+
+สุดท้ายนี้เค้าอยากจะบอกว่า เค้ารักเทอมากๆ เลยนะ รักเทอที่สุดในโลก ขอบคุณที่เป็นเทอที่น่ารักกับเค้ามาตลอด 5 เดือน แล้วอยู่ด้วยกันไปนานๆ นะเทอ ♥`;
+
+    let typingInterval = null;
+    function startTyping() {
+      const textEl = document.getElementById('letter-text');
+      const cursorEl = document.getElementById('type-cursor');
+      const skipBtn = document.getElementById('skip-btn');
+      textEl.textContent = '';
+      cursorEl.style.display = 'inline-block';
+      skipBtn.style.display = 'inline-block';
+
+      let i = 0;
+      clearInterval(typingInterval);
+      typingInterval = setInterval(() => {
+        textEl.textContent += loveMessage[i];
+        i++;
+        if (i >= loveMessage.length) {
+          clearInterval(typingInterval);
+          cursorEl.style.display = 'none';
+          skipBtn.style.display = 'none';
+        }
+      }, 24);
+    }
+
+    function skipTyping() {
+      clearInterval(typingInterval);
+      document.getElementById('letter-text').textContent = loveMessage;
+      document.getElementById('type-cursor').style.display = 'none';
+      document.getElementById('skip-btn').style.display = 'none';
+    }
+
+    /* ==============================================================
+       7. DISCORD WEBHOOK REALTIME
+       ============================================================== */
+    async function sendReply() {
+      const input  = document.getElementById('reply-input');
+      const status = document.getElementById('status-msg');
+      const btn    = document.getElementById('send-btn');
+      const text   = input.value.trim();
+
+      if (!text) {
+        status.textContent = 'พิมพ์อะไรสักนิดก่อนกดส่งนะเทอ 🥺';
+        status.className = 'status-msg status-err';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'กำลังส่ง... 💌';
+      status.textContent = '';
+
+      try {
+        const res = await fetch(DISCORD_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: 'Parud ♥ 5 Months',
+            embeds: [{
+              title: '💌 ข้อความครบรอบ 5 เดือนจากเทอ',
+              description: text,
+              color: 0xff3d8a,
+              timestamp: new Date().toISOString()
+            }]
+          })
+        });
+
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        status.textContent = 'ส่งข้อความถึงเค้าเรียบร้อยแล้วนะเทอ! ♥';
+        status.className = 'status-msg status-ok';
+        input.value = '';
+        spawnBurst(window.innerWidth / 2, window.innerHeight * 0.75, 32);
+      } catch (err) {
+        status.textContent = 'ส่งไม่สำเร็จ ลองกดส่งใหม่อีกครั้งนะ';
+        status.className = 'status-msg status-err';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ส่งข้อความอีกครั้ง 🚀';
+      }
+    }
+  </script>
+</body>
+</html>
