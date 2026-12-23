@@ -90,7 +90,7 @@
       to   { opacity: 1; }
     }
 
-    /* ================= SCREEN 1: REAL CMD + HUG SILHOUETTE BG ================= */
+    /* ================= SCREEN 1: REAL CMD + HUG SILHOUETTE CENTER BELOW HEART ================= */
     #screen-cmd {
       background: #070709;
       cursor: pointer;
@@ -99,44 +99,6 @@
       justify-content: flex-start;
       padding: 22px 18px;
       font-family: var(--mono);
-    }
-
-    .hug-bg {
-      position: fixed;
-      right: 6%;
-      bottom: 8%;
-      width: min(260px, 52vw);
-      height: min(260px, 52vw);
-      opacity: 0.14;
-      pointer-events: none;
-      z-index: 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .hug-svg {
-      width: 100%;
-      height: auto;
-      animation: hugSway 3.8s ease-in-out infinite;
-    }
-    @keyframes hugSway {
-      0%, 100% { transform: rotate(-1.5deg) translateY(0); }
-      50%      { transform: rotate(1.5deg) translateY(-4px); }
-    }
-    .float-heart {
-      position: absolute;
-      color: var(--pink);
-      font-size: 16px;
-      opacity: 0;
-      animation: floatUp 3.6s ease-in infinite;
-    }
-    .float-heart.h1 { left: 26%; bottom: 68%; animation-delay: 0s; font-size: 14px; }
-    .float-heart.h2 { left: 52%; bottom: 72%; animation-delay: 1.2s; font-size: 19px; }
-    .float-heart.h3 { left: 72%; bottom: 64%; animation-delay: 2.4s; font-size: 13px; }
-    @keyframes floatUp {
-      0%   { opacity: 0; transform: translateY(8px) scale(0.7); }
-      25%  { opacity: 0.9; }
-      100% { opacity: 0; transform: translateY(-58px) scale(1.15); }
     }
 
     .cmd-shell {
@@ -154,7 +116,7 @@
       font-size: 12px;
       color: var(--muted);
       line-height: 1.6;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .cmd-meta .ok { color: #6ee7b7; }
     .cmd-meta .path { color: var(--cyan); }
@@ -164,14 +126,14 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      margin: 18px 0 28px;
+      margin: 12px 0 8px;
       width: 100%;
     }
 
     #ascii-heart {
       font-family: var(--mono);
-      font-size: clamp(6.5px, 1.9vw, 11.5px);
-      line-height: 1.15;
+      font-size: clamp(6.3px, 1.85vw, 11px);
+      line-height: 1.14;
       color: var(--pink);
       white-space: pre;
       text-align: left;
@@ -200,9 +162,46 @@
       margin-top: 2px;
     }
 
+    /* Hug silhouette centered BELOW the heart (never overlaps the heart) */
+    .hug-center-wrap {
+      position: relative;
+      margin: 10px auto 12px;
+      width: min(190px, 46vw);
+      height: min(160px, 38vw);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0.28;
+      pointer-events: none;
+    }
+    .hug-svg {
+      width: 100%;
+      height: auto;
+      animation: hugSway 3.6s ease-in-out infinite;
+    }
+    @keyframes hugSway {
+      0%, 100% { transform: rotate(-1.5deg) translateY(0); }
+      50%      { transform: rotate(1.5deg) translateY(-4px); }
+    }
+    .float-heart {
+      position: absolute;
+      color: var(--pink);
+      font-size: 15px;
+      opacity: 0;
+      animation: floatUp 3.2s ease-in infinite;
+    }
+    .float-heart.h1 { left: 24%; bottom: 72%; animation-delay: 0s; font-size: 14px; }
+    .float-heart.h2 { left: 50%; bottom: 78%; animation-delay: 1.05s; font-size: 19px; }
+    .float-heart.h3 { left: 74%; bottom: 68%; animation-delay: 2.1s; font-size: 13px; }
+    @keyframes floatUp {
+      0%   { opacity: 0; transform: translateY(6px) scale(0.7); }
+      25%  { opacity: 0.95; }
+      100% { opacity: 0; transform: translateY(-46px) scale(1.15); }
+    }
+
     .cmd-prompt-line {
       margin-top: auto;
-      padding-top: 12px;
+      padding-top: 8px;
       font-family: var(--sans);
       font-size: clamp(14px, 3.6vw, 16px);
       color: var(--text);
@@ -229,29 +228,99 @@
       50%, 100% { opacity: 0; }
     }
 
-    /* ================= SCREEN 2: PAC-MAN ================= */
+    /* ================= SCREEN 2: PAC-MAN + UNIQUE CYBER LOVE BG ================= */
+    #screen-game {
+      background-color: #09090d;
+      background-image:
+        linear-gradient(rgba(92, 225, 230, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 92, 168, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Floating code + hearts layer specifically for Pac-Man screen */
+    #game-bg-fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-token {
+      position: absolute;
+      bottom: -30px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: rgba(255, 92, 168, 0.22);
+      white-space: nowrap;
+      animation: driftUp linear infinite;
+    }
+    .bg-token.cyan { color: rgba(92, 225, 230, 0.22); }
+    @keyframes driftUp {
+      0%   { transform: translateY(0); opacity: 0; }
+      15%  { opacity: 1; }
+      85%  { opacity: 0.9; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+
     .game-container {
       width: 100%;
-      max-width: 440px;
-      background: var(--surface);
+      max-width: 470px;
+      background: rgba(20, 20, 24, 0.92);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
       text-align: center;
       position: relative;
       z-index: 2;
+      backdrop-filter: blur(8px);
     }
 
     .game-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 10px;
       font-family: var(--mono);
       font-size: 12px;
       color: var(--muted);
     }
-    .game-top .mission { color: var(--pink); font-family: var(--sans); font-size: 13.5px; font-weight: 500; }
+    .game-top .mission {
+      color: var(--pink);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    /* Round selector pills */
+    .round-picker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .round-btn {
+      background: #1d1d24;
+      border: 1px solid #32323d;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .round-btn.active {
+      background: var(--pink-dim);
+      border-color: var(--pink);
+      color: var(--pink);
+      font-weight: 600;
+    }
 
     .canvas-wrap {
       width: 100%;
@@ -269,10 +338,10 @@
 
     #game-canvas {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       height: auto;
       background: #09090c;
-      border: 1px solid #30303a;
+      border: 1px solid #343440;
       border-radius: 8px;
       display: block;
     }
@@ -319,30 +388,31 @@
       padding-bottom: 56px;
     }
 
-    /* Background endless chase track */
+    /* Background endless chase track - BIG & CENTERED */
     .chase-bg-track {
       position: fixed;
       left: 0;
-      bottom: 22px;
+      top: 50%;
+      transform: translateY(-50%);
       width: 100vw;
-      height: 76px;
+      height: 190px;
       pointer-events: none;
       z-index: 1;
       overflow: hidden;
-      opacity: 0.42;
+      opacity: 0.45;
     }
     .chase-runner {
       position: absolute;
-      bottom: 0;
-      left: -180px;
+      bottom: 10px;
+      left: -320px;
       display: flex;
       align-items: flex-end;
-      gap: 18px;
-      animation: runAcross 7.5s linear infinite;
+      gap: 42px;
+      animation: runAcross 7s linear infinite;
     }
     @keyframes runAcross {
       0%   { transform: translateX(0); }
-      100% { transform: translateX(calc(100vw + 260px)); }
+      100% { transform: translateX(calc(100vw + 420px)); }
     }
     .runner-item {
       display: flex;
@@ -352,40 +422,42 @@
     }
     .runner-item.boy { animation-delay: 0.14s; }
     @keyframes bobRun {
-      from { transform: translateY(0) rotate(-3deg); }
-      to   { transform: translateY(-7px) rotate(3deg); }
+      from { transform: translateY(0) rotate(-4deg); }
+      to   { transform: translateY(-12px) rotate(4deg); }
     }
     .mini-head {
-      width: 34px;
-      height: 34px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--pink);
+      border: 3.5px solid var(--pink);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
     }
     .runner-item.boy .mini-head { border-color: var(--cyan); }
     .mini-body {
-      width: 18px;
-      height: 22px;
-      border-radius: 8px 8px 4px 4px;
+      width: 44px;
+      height: 56px;
+      border-radius: 18px 18px 8px 8px;
       background: var(--pink);
-      margin-top: -2px;
+      margin-top: -5px;
       position: relative;
     }
     .runner-item.boy .mini-body { background: var(--cyan); }
     .mini-bat {
       position: absolute;
-      right: -18px;
-      top: -8px;
-      width: 24px;
-      height: 6px;
-      background: #d8a46c;
-      border-radius: 3px;
+      right: -44px;
+      top: -18px;
+      width: 58px;
+      height: 13px;
+      background: linear-gradient(90deg, #b87e42, #e2b47c);
+      border: 1.5px solid #6d4720;
+      border-radius: 6px;
       transform-origin: left center;
       animation: miniSwing 0.36s ease-in-out infinite alternate;
     }
     @keyframes miniSwing {
-      from { transform: rotate(-45deg); }
-      to   { transform: rotate(22deg); }
+      from { transform: rotate(-48deg); }
+      to   { transform: rotate(24deg); }
     }
 
     .letter-container {
@@ -393,7 +465,7 @@
       z-index: 2;
       width: 100%;
       max-width: 600px;
-      background: rgba(20, 20, 24, 0.94);
+      background: rgba(20, 20, 24, 0.9);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 24px 20px;
@@ -450,7 +522,6 @@
     .chibi.girl .chibi-body { background: linear-gradient(180deg, #ff5ca8, #c9347c); }
     .chibi.boy .chibi-body  { background: linear-gradient(180deg, #5ce1e6, #2b8fa0); }
 
-    /* Girl's stick hitting boy's head */
     .bonk-arm {
       position: absolute;
       right: -12px;
@@ -479,7 +550,6 @@
       72%      { transform: rotate(-18deg); }
     }
 
-    /* Boy's wai (🙏) hands */
     .wai-hands {
       position: absolute;
       top: 6px;
@@ -529,16 +599,8 @@
       padding-bottom: 12px;
       margin-bottom: 18px;
     }
-    .letter-head h2 {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .letter-head .tag {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--pink);
-    }
+    .letter-head h2 { font-size: 18px; font-weight: 600; color: var(--text); }
+    .letter-head .tag { font-family: var(--mono); font-size: 11px; color: var(--pink); }
 
     .letter-body {
       font-size: 15.5px;
@@ -561,16 +623,8 @@
       display: inline-block;
     }
 
-    .reply-box {
-      border-top: 1px solid var(--border);
-      padding-top: 18px;
-    }
-    .reply-box label {
-      display: block;
-      font-size: 14px;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
+    .reply-box { border-top: 1px solid var(--border); padding-top: 18px; }
+    .reply-box label { display: block; font-size: 14px; color: var(--text); margin-bottom: 8px; }
     .reply-box textarea {
       width: 100%;
       min-height: 95px;
@@ -586,9 +640,7 @@
       outline: none;
       margin-bottom: 10px;
     }
-    .reply-box textarea:focus {
-      border-color: var(--pink);
-    }
+    .reply-box textarea:focus { border-color: var(--pink); }
 
     .send-btn {
       width: 100%;
@@ -605,12 +657,7 @@
     }
     .send-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .status {
-      margin-top: 10px;
-      font-size: 13px;
-      text-align: center;
-      min-height: 18px;
-    }
+    .status { margin-top: 10px; font-size: 13px; text-align: center; min-height: 18px; }
     .status.ok  { color: #6ee7b7; }
     .status.err { color: #ff8585; }
   </style>
@@ -624,23 +671,6 @@
 
   <!-- ================= SCREEN 1: CMD HEART ================= -->
   <section id="screen-cmd" class="screen active" onclick="enterGame()">
-    <!-- Subtle silhouette hug + floating hearts in background -->
-    <div class="hug-bg" aria-hidden="true">
-      <span class="float-heart h1">♥</span>
-      <span class="float-heart h2">♥</span>
-      <span class="float-heart h3">♥</span>
-      <svg class="hug-svg" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Boy silhouette (taller, hugging) -->
-        <circle cx="88" cy="48" r="22" fill="#5ce1e6" />
-        <path d="M52 162 C52 104 66 76 90 76 C112 76 124 98 124 162 Z" fill="#5ce1e6" />
-        <!-- Girl silhouette (leaning in) -->
-        <circle cx="114" cy="58" r="19" fill="#ff5ca8" />
-        <path d="M84 162 C84 112 96 84 116 84 C136 84 146 112 146 162 Z" fill="#ff5ca8" />
-        <!-- Boy's arm wrapping around girl -->
-        <path d="M68 102 C92 118 122 118 134 106" stroke="#5ce1e6" stroke-width="11" stroke-linecap="round" />
-      </svg>
-    </div>
-
     <div class="cmd-shell">
       <div class="cmd-meta">
         <div>Microsoft Windows [Version 10.0.22631]</div>
@@ -656,6 +686,20 @@
         </div>
       </div>
 
+      <!-- Centered hug silhouette BELOW the heart so it never overlaps -->
+      <div class="hug-center-wrap" aria-hidden="true">
+        <span class="float-heart h1">♥</span>
+        <span class="float-heart h2">♥</span>
+        <span class="float-heart h3">♥</span>
+        <svg class="hug-svg" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="88" cy="48" r="22" fill="#5ce1e6" />
+          <path d="M52 162 C52 104 66 76 90 76 C112 76 124 98 124 162 Z" fill="#5ce1e6" />
+          <circle cx="114" cy="58" r="19" fill="#ff5ca8" />
+          <path d="M84 162 C84 112 96 84 116 84 C136 84 146 112 146 162 Z" fill="#ff5ca8" />
+          <path d="M68 102 C92 118 122 118 134 106" stroke="#5ce1e6" stroke-width="11" stroke-linecap="round" />
+        </svg>
+      </div>
+
       <div class="cmd-prompt-line">
         <span class="prefix">C:\love\parud></span>
         <span>แตะหน้าจอเพื่อไปหน้าถัดไป</span>
@@ -664,15 +708,25 @@
     </div>
   </section>
 
-  <!-- ================= SCREEN 2: PAC-MAN (MUST HIT 1 TIME) ================= -->
+  <!-- ================= SCREEN 2: PAC-MAN (10x10 + ROUND SELECTOR + UNIQUE BG) ================= -->
   <section id="screen-game" class="screen">
+    <div id="game-bg-fx" aria-hidden="true"></div>
+
     <div class="game-container">
       <div class="game-top">
-        <span class="mission">วิ่งไปตีเค้าให้โดน 1 ทีถึงจะผ่าน</span>
-        <span>hit: <strong id="hit-status">0/1</strong></span>
+        <span class="mission">วิ่งไล่ตีเค้าให้ครบตามตาที่เลือก!</span>
+        <span>hit: <strong id="hit-status">0/3</strong></span>
       </div>
+
+      <div class="round-picker">
+        <span>เลือกจำนวนตา:</span>
+        <button class="round-btn" data-rounds="1" onclick="setRounds(1)">1 ตา</button>
+        <button class="round-btn active" data-rounds="3" onclick="setRounds(3)">3 ตา</button>
+        <button class="round-btn" data-rounds="5" onclick="setRounds(5)">5 ตา</button>
+      </div>
+
       <div class="canvas-wrap" id="canvas-wrap">
-        <canvas id="game-canvas" width="400" height="400"></canvas>
+        <canvas id="game-canvas" width="420" height="420"></canvas>
       </div>
       <p class="game-hint">ปัดนิ้วบนจอ หรือกดปุ่มลูกศรด้านล่างเพื่อเดิน</p>
       <div class="dpad">
@@ -686,7 +740,6 @@
 
   <!-- ================= SCREEN 3: LETTER + CHIBI GIMMICKS ================= -->
   <section id="screen-letter" class="screen">
-    <!-- Background endless chase loop -->
     <div class="chase-bg-track" aria-hidden="true">
       <div class="chase-runner">
         <div class="runner-item girl">
@@ -701,7 +754,6 @@
     </div>
 
     <div class="letter-container">
-      <!-- Cute Chibi Bonk + Wai Animation -->
       <div class="chibi-stage">
         <span class="chibi-caption">ขอโทษแล้วคร้าบ 🙏</span>
         <div class="chibi girl">
@@ -834,6 +886,22 @@
       document.getElementById('ascii-heart').textContent = out;
     })();
 
+    /* Unique background tokens for Pac-Man screen */
+    (function buildGameBgFx() {
+      const host = document.getElementById('game-bg-fx');
+      const words = ['♥', '5m', 'parud', 'catch()', 'love++', 'bonk!', '♡', '01', '10'];
+      for (let i = 0; i < 20; i++) {
+        const el = document.createElement('span');
+        el.className = 'bg-token' + (i % 2 === 0 ? '' : ' cyan');
+        el.textContent = words[i % words.length];
+        el.style.left = (Math.random() * 94 + 2) + '%';
+        el.style.animationDuration = (Math.random() * 6 + 7) + 's';
+        el.style.animationDelay = (-Math.random() * 10) + 's';
+        el.style.fontSize = (Math.random() * 6 + 11) + 'px';
+        host.appendChild(el);
+      }
+    })();
+
     function showScreen(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
@@ -858,22 +926,25 @@
     });
 
     /* ==============================================================
-       4. PAC-MAN (EASY TO HIT, MUST HIT 1 TIME TO PROCEED)
+       4. PAC-MAN (10x10, SLIGHTLY HARDER, SELECTABLE ROUNDS)
        ============================================================== */
     const canvas = document.getElementById('game-canvas');
     const ctx = canvas.getContext('2d');
-    const GRID = 8;
+    const GRID = 10;
     const TILE = canvas.width / GRID;
 
+    // Bigger 10x10 maze with more corners & chase loops
     const map = [
-      [1,1,1,1,1,1,1,1],
-      [1,0,0,0,0,0,0,1],
-      [1,0,1,0,0,1,0,1],
-      [1,0,0,0,0,0,0,1],
-      [1,0,0,1,1,0,0,1],
-      [1,0,0,0,0,0,0,1],
-      [1,0,0,0,0,0,0,1],
-      [1,1,1,1,1,1,1,1]
+      [1,1,1,1,1,1,1,1,1,1],
+      [1,0,0,0,0,0,0,0,0,1],
+      [1,0,1,1,0,1,1,0,0,1],
+      [1,0,0,0,0,0,0,0,1,1],
+      [1,0,1,0,1,1,0,0,0,1],
+      [1,0,0,0,0,0,0,1,0,1],
+      [1,0,1,1,0,1,0,0,0,1],
+      [1,0,0,0,0,0,0,1,0,1],
+      [1,0,0,1,0,0,0,0,0,1],
+      [1,1,1,1,1,1,1,1,1,1]
     ];
 
     const imgHer = new Image();
@@ -881,11 +952,23 @@
     imgHer.src = IMG_HER;
     imgMe.src  = IMG_ME;
 
+    let targetRounds = 3;
+    let hits = 0;
     let player = { x: 1, y: 1, dx: 0, dy: 0, nextDx: 0, nextDy: 0 };
-    let boy    = { x: 6, y: 5 };
+    let boy    = { x: 8, y: 8 };
     let gameLoop = null;
     let tick = 0;
     let finished = false;
+    let bonkTimer = 0;
+    let bonkPos = { x: 0, y: 0 };
+
+    function setRounds(n) {
+      targetRounds = n;
+      document.querySelectorAll('.round-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.rounds) === n);
+      });
+      initGame();
+    }
 
     function queueDir(dx, dy) {
       player.nextDx = dx;
@@ -919,12 +1002,14 @@
 
     function initGame() {
       player = { x: 1, y: 1, dx: 0, dy: 0, nextDx: 0, nextDy: 0 };
-      boy    = { x: 6, y: 5 };
+      boy    = { x: 8, y: 8 };
+      hits = 0;
       tick = 0;
+      bonkTimer = 0;
       finished = false;
-      document.getElementById('hit-status').textContent = '0/1';
+      document.getElementById('hit-status').textContent = `0/${targetRounds}`;
       clearInterval(gameLoop);
-      gameLoop = setInterval(stepGame, 200);
+      gameLoop = setInterval(stepGame, 195);
       drawGame();
     }
 
@@ -946,13 +1031,14 @@
         return;
       }
 
-      if (tick % 2 === 0) {
+      // Slightly smarter & faster boy: moves 2 out of every 3 ticks
+      if (tick % 3 !== 0) {
         const dirs = [[1,0],[-1,0],[0,1],[0,-1]].filter(([dx, dy]) => canWalk(boy.x + dx, boy.y + dy));
         if (dirs.length) {
           dirs.sort((a, b) => {
             const da = Math.hypot(boy.x + a[0] - player.x, boy.y + a[1] - player.y);
             const db = Math.hypot(boy.x + b[0] - player.x, boy.y + b[1] - player.y);
-            return (db - da) + (Math.random() * 1.8 - 0.9);
+            return (db - da) + (Math.random() * 1.1 - 0.55);
           });
           boy.x += dirs[0][0];
           boy.y += dirs[0][1];
@@ -964,20 +1050,37 @@
         return;
       }
 
+      if (bonkTimer > 0) bonkTimer--;
       drawGame();
     }
 
     function onHit() {
-      finished = true;
-      clearInterval(gameLoop);
-      document.getElementById('hit-status').textContent = '1/1';
-      document.getElementById('canvas-wrap').classList.add('shake');
-      drawGame(true);
+      hits++;
+      bonkTimer = 4;
+      bonkPos = { x: boy.x, y: boy.y };
+      document.getElementById('hit-status').textContent = `${hits}/${targetRounds}`;
 
-      setTimeout(() => {
-        showScreen('screen-letter');
-        startTyping();
-      }, 650);
+      const wrap = document.getElementById('canvas-wrap');
+      wrap.classList.remove('shake');
+      void wrap.offsetWidth;
+      wrap.classList.add('shake');
+
+      if (hits >= targetRounds) {
+        finished = true;
+        clearInterval(gameLoop);
+        drawGame();
+        setTimeout(() => {
+          showScreen('screen-letter');
+          startTyping();
+        }, 650);
+        return;
+      }
+
+      // Respawn boy at the farthest open corner for next round
+      const corners = [{x:1,y:1},{x:8,y:1},{x:1,y:8},{x:8,y:8}].filter(c => canWalk(c.x, c.y));
+      corners.sort((a, b) => Math.hypot(b.x - player.x, b.y - player.y) - Math.hypot(a.x - player.x, a.y - player.y));
+      boy = { x: corners[0].x, y: corners[0].y };
+      drawGame();
     }
 
     function drawFace(img, gx, gy, ringColor, label) {
@@ -999,7 +1102,7 @@
         ctx.fillStyle = '#252530';
         ctx.fill();
         ctx.fillStyle = '#fff';
-        ctx.font = '14px sans-serif';
+        ctx.font = '12px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(label, cx, cy);
@@ -1013,7 +1116,7 @@
       ctx.stroke();
     }
 
-    function drawGame(hit = false) {
+    function drawGame() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       for (let y = 0; y < GRID; y++) {
@@ -1026,7 +1129,7 @@
           } else {
             ctx.fillStyle = 'rgba(255, 92, 168, 0.25)';
             ctx.beginPath();
-            ctx.arc(x * TILE + TILE / 2, y * TILE + TILE / 2, 2.5, 0, Math.PI * 2);
+            ctx.arc(x * TILE + TILE / 2, y * TILE + TILE / 2, 2.2, 0, Math.PI * 2);
             ctx.fill();
           }
         }
@@ -1035,11 +1138,11 @@
       drawFace(imgMe, boy.x, boy.y, '#5ce1e6', 'Me');
       drawFace(imgHer, player.x, player.y, '#ff5ca8', 'Her');
 
-      if (hit) {
-        ctx.font = 'bold 20px "Noto Sans Thai", sans-serif';
+      if (bonkTimer > 0) {
+        ctx.font = 'bold 18px "Noto Sans Thai", sans-serif';
         ctx.fillStyle = '#ffe600';
         ctx.textAlign = 'center';
-        ctx.fillText('ตีโดนแล้ว!', player.x * TILE + TILE / 2, Math.max(24, player.y * TILE));
+        ctx.fillText('โป๊ก! 💥', bonkPos.x * TILE + TILE / 2, Math.max(22, bonkPos.y * TILE));
       }
     }
 
